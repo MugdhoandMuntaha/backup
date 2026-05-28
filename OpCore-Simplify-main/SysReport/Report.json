@@ -1,0 +1,525 @@
+{
+    "Motherboard": {
+        "Name": "ASUSTEK ASUS TUF GAMING A15 FA506NF_FA506NF",
+        "Chipset": "AMD",
+        "Platform": "Laptop"
+    },
+    "BIOS": {
+        "Version": "FA506NF.308",
+        "Release Date": "2025-01-08",
+        "System Type": "x64-based",
+        "Firmware Type": "UEFI",
+        "Secure Boot": "Disabled"
+    },
+    "CPU": {
+        "Manufacturer": "AMD",
+        "Processor Name": "AMD Ryzen 5 7535HS",
+        "Codename": "Rembrandt-R",
+        "Core Count": "06",
+        "CPU Count": "01",
+        "SIMD Features": "SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, SSE4a, AVX, AVX2"
+    },
+    "GPU": {
+        "NVIDIA GeForce RTX 2050": {
+            "Manufacturer": "NVIDIA",
+            "Codename": "Unknown",
+            "Device ID": "10DE-25AD",
+            "Device Type": "Discrete GPU",
+            "Subsystem ID": "1DC31043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x1,0x1)/Pci(0x0,0x0)",
+            "ACPI Path": "\\_SB.PCI0.GPP0.PEGP",
+            "Resizable BAR": "Disabled"
+        },
+        "AMD Radeon(TM) Graphics": {
+            "Manufacturer": "AMD",
+            "Codename": "Rembrandt",
+            "Device ID": "1002-1681",
+            "Device Type": "Integrated GPU",
+            "Subsystem ID": "1DC31043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x0)",
+            "ACPI Path": "\\_SB.PCI0.GP17.VGA_",
+            "Resizable BAR": "Disabled"
+        }
+    },
+    "Monitor": {
+        "B156HAN15.H ": {
+            "Connector Type": "Internal",
+            "Resolution": "1920x1080",
+            "Connected GPU": "AMD Radeon(TM) Graphics"
+        }
+    },
+    "Network": {
+        "Realtek PCIe GbE Family Controller": {
+            "Bus Type": "PCI",
+            "Device ID": "10EC-8168",
+            "Subsystem ID": "208F1043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)"
+        },
+        "Realtek 8852BE Wireless LAN WiFi 6 PCI-E NIC": {
+            "Bus Type": "PCI",
+            "Device ID": "10EC-B852",
+            "Subsystem ID": "54711A3B",
+            "PCI Path": "PciRoot(0x0)/Pci(0x2,0x2)/Pci(0x0,0x0)",
+            "ACPI Path": "\\_SB.PCI0.GPP6.WLAN"
+        }
+    },
+    "Sound": {
+        "Realtek(R) Audio": {
+            "Bus Type": "HDAUDIO",
+            "Device ID": "10EC-0256",
+            "Subsystem ID": "10433BF0",
+            "Audio Endpoints": [
+                "Speakers",
+                "Microphone Array"
+            ],
+            "Controller Device ID": "1022-15E3"
+        },
+        "NVIDIA High Definition Audio": {
+            "Bus Type": "HDAUDIO",
+            "Device ID": "10DE-00A0",
+            "Subsystem ID": "10431DC3",
+            "Controller Device ID": "10DE-2291"
+        }
+    },
+    "USB Controllers": {
+        "AMD USB 2.0 eXtensible Host Controller - 1.20 (Microsoft)": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-161F",
+            "Subsystem ID": "201F1043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)",
+            "ACPI Path": "\\_SB.PCI0.GP19.XHC2"
+        },
+        "AMD USB 3.10 eXtensible Host Controller - 1.20 (Microsoft)": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-161E",
+            "Subsystem ID": "201F1043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x4)",
+            "ACPI Path": "\\_SB.PCI0.GP17.XHC1"
+        },
+        "AMD USB 3.10 eXtensible Host Controller - 1.20 (Microsoft)_#1": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-15D6",
+            "Subsystem ID": "15D61022",
+            "PCI Path": "PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x3)",
+            "ACPI Path": "\\_SB.PCI0.GP19.XHC3"
+        },
+        "AMD USB 3.10 eXtensible Host Controller - 1.20 (Microsoft)_#2": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-161D",
+            "Subsystem ID": "201F1043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x3)",
+            "ACPI Path": "\\_SB.PCI0.GP17.XHC0"
+        },
+        "AMD USB 3.10 eXtensible Host Controller - 1.20 (Microsoft)_#3": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-15D7",
+            "Subsystem ID": "15D71022",
+            "PCI Path": "PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x4)",
+            "ACPI Path": "\\_SB.PCI0.GP19.XHC4"
+        }
+    },
+    "Input": {
+        "ASUS Precision Touchpad": {
+            "Bus Type": "ACPI",
+            "Device": "ELAN1203",
+            "Device Type": "I2C HID Device"
+        },
+        "HID-compliant device": {
+            "Bus Type": "ACPI",
+            "Device": "ITE5570",
+            "Device Type": "I2C HID Device"
+        },
+        "Standard PS/2 Keyboard": {
+            "Bus Type": "ACPI",
+            "Device": "MSFT0001",
+            "Device Type": "PS/2"
+        }
+    },
+    "Storage Controllers": {
+        "WD Black SN770 / PC SN740 256GB / PC SN560 (DRAM-less) NVMe SSD": {
+            "Bus Type": "PCI",
+            "Device ID": "15B7-5017",
+            "Subsystem ID": "501715B7",
+            "PCI Path": "PciRoot(0x0)/Pci(0x2,0x4)/Pci(0x0,0x0)",
+            "ACPI Path": "\\_SB.PCI0.GPP8.NVME",
+            "Disk Drives": [
+                "WD PC SN740 SDDPNQD-512G-1102"
+            ]
+        }
+    },
+    "Bluetooth": {
+        "Realtek Bluetooth Adapter": {
+            "Bus Type": "USB",
+            "Device ID": "13D3-3571"
+        }
+    },
+    "System Devices": {
+        "Direct memory access controller": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0200",
+            "ACPI Path": "\\_SB.PCI0.SBRG.DMAD"
+        },
+        "PCI standard host CPU bridge": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-14B7",
+            "Subsystem ID": "00000000",
+            "PCI Path": "PciRoot(0x0)/Pci(0x1,0x0)"
+        },
+        "PCI standard host CPU bridge_#1": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-14B7",
+            "Subsystem ID": "00000000",
+            "PCI Path": "PciRoot(0x0)/Pci(0x2,0x0)"
+        },
+        "PCI standard host CPU bridge_#2": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-14B7",
+            "Subsystem ID": "00000000",
+            "PCI Path": "PciRoot(0x0)/Pci(0x3,0x0)"
+        },
+        "PCI standard host CPU bridge_#3": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-14B7",
+            "Subsystem ID": "00000000",
+            "PCI Path": "PciRoot(0x0)/Pci(0x4,0x0)"
+        },
+        "PCI standard host CPU bridge_#4": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-14B7",
+            "Subsystem ID": "00000000",
+            "PCI Path": "PciRoot(0x0)/Pci(0x8,0x0)"
+        },
+        "PCI standard host CPU bridge_#5": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-167F",
+            "Subsystem ID": "00000000",
+            "PCI Path": "PciRoot(0x0)/Pci(0x18,0x6)"
+        },
+        "System CMOS/real time clock": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0B00",
+            "ACPI Path": "\\_SB.PCI0.SBRG.RTC0"
+        },
+        "ASUS System Control Interface v3": {
+            "Bus Type": "ACPI",
+            "Device": "ASUS2018",
+            "ACPI Path": "\\_SB.ASUP"
+        },
+        "ACPI Fan": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0C0B",
+            "ACPI Path": "\\_SB.FAN_"
+        },
+        "Volume Manager": {
+            "Bus Type": "ROOT",
+            "Device": "VOLMGR"
+        },
+        "High precision event timer": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0103",
+            "ACPI Path": "\\_SB.HPET"
+        },
+        "PCI standard host CPU bridge_#6": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-167C",
+            "Subsystem ID": "00000000",
+            "PCI Path": "PciRoot(0x0)/Pci(0x18,0x3)"
+        },
+        "Microsoft Basic Display Driver": {
+            "Bus Type": "ROOT",
+            "Device": "BASICDISPLAY"
+        },
+        "ACPI Thermal Zone": {
+            "Bus Type": "ACPI",
+            "Device": "THERMALZONE",
+            "ACPI Path": "\\_SB.THRM"
+        },
+        "ACPI Sleep Button": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0C0E",
+            "ACPI Path": "\\_SB.SLPB"
+        },
+        "AMD GPIO Controller": {
+            "Bus Type": "ACPI",
+            "Device": "AMDI0030",
+            "ACPI Path": "\\_SB.GPIO"
+        },
+        "Motherboard resources": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0C02",
+            "ACPI Path": "\\_SB.PCI0.GP17.APSP"
+        },
+        "ACPI Processor Container Device": {
+            "Bus Type": "ACPI",
+            "Device": "ACPI0010",
+            "ACPI Path": "\\_SB.PLTF"
+        },
+        "AMD Audio CoProcessor": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-15E2",
+            "Subsystem ID": "3BF01043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x5)",
+            "ACPI Path": "\\_SB.PCI0.GP17.ACP_"
+        },
+        "Microsoft Hyper-V Virtualization Infrastructure Driver": {
+            "Bus Type": "ROOT",
+            "Device": "VID"
+        },
+        "High Definition Audio Controller": {
+            "Bus Type": "PCI",
+            "Device ID": "10DE-2291",
+            "Subsystem ID": "1DC31043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x1,0x1)/Pci(0x0,0x1)",
+            "ACPI Path": "\\_SB.PCI0.GPP0.NHDA"
+        },
+        "Composite Bus Enumerator": {
+            "Bus Type": "ROOT",
+            "Device": "COMPOSITEBUS"
+        },
+        "Microsoft Virtual Drive Enumerator": {
+            "Bus Type": "ROOT",
+            "Device": "VDRVROOT"
+        },
+        "PCI Express Root Port": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-14BA",
+            "Subsystem ID": "1DC31043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x2,0x1)",
+            "ACPI Path": "\\_SB.PCI0.GPP5"
+        },
+        "PCI Express Root Port_#1": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-14BA",
+            "Subsystem ID": "1DC31043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x2,0x2)",
+            "ACPI Path": "\\_SB.PCI0.GPP6"
+        },
+        "PCI Express Root Port_#2": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-14BA",
+            "Subsystem ID": "1DC31043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x2,0x4)",
+            "ACPI Path": "\\_SB.PCI0.GPP8"
+        },
+        "High Definition Audio Controller_#1": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-15E3",
+            "Subsystem ID": "3BF01043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x6)",
+            "ACPI Path": "\\_SB.PCI0.GP17.AZAL"
+        },
+        "ACPI Lid": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0C0D",
+            "ACPI Path": "\\_SB.LID0"
+        },
+        "Programmable interrupt controller": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0000",
+            "ACPI Path": "\\_SB.PCI0.SBRG.PIC_"
+        },
+        "PCI standard ISA bridge": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-790E",
+            "Subsystem ID": "1DC31043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x14,0x3)",
+            "ACPI Path": "\\_SB.PCI0.SBRG"
+        },
+        "PCI standard host CPU bridge_#7": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-167E",
+            "Subsystem ID": "00000000",
+            "PCI Path": "PciRoot(0x0)/Pci(0x18,0x5)"
+        },
+        "Microsoft Windows Management Interface for ACPI": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0C14",
+            "ACPI Path": "\\_SB.PCI0.AWMI"
+        },
+        "AMD SMBus": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-790B",
+            "Subsystem ID": "1DC31043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x14,0x0)",
+            "ACPI Path": "\\_SB.PCI0.D02C"
+        },
+        "UMBus Root Bus Enumerator": {
+            "Bus Type": "ROOT",
+            "Device": "UMBUS"
+        },
+        "Charge Arbitration Driver": {
+            "Bus Type": "ROOT",
+            "Device": "CAD"
+        },
+        "Microsoft Windows Management Interface for ACPI_#1": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0C14",
+            "ACPI Path": "\\_SB.UAT2"
+        },
+        "System board": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0C01",
+            "ACPI Path": "\\_SB.PCI0.AMDN"
+        },
+        "Microsoft Windows Management Interface for ACPI_#2": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0C14",
+            "ACPI Path": "\\_SB.AOD_"
+        },
+        "Microsoft Windows Management Interface for ACPI_#3": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0C14",
+            "ACPI Path": "\\_SB.ATKD"
+        },
+        "PCI Express Root Complex": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0A08",
+            "ACPI Path": "\\_SB.PCI0"
+        },
+        "PCI standard host CPU bridge_#8": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-167B",
+            "Subsystem ID": "00000000",
+            "PCI Path": "PciRoot(0x0)/Pci(0x18,0x2)"
+        },
+        "Microsoft ACPI-Compliant System": {
+            "Bus Type": "ACPI_HAL",
+            "Device": "PNP0C08"
+        },
+        "Microsoft ACPI-Compliant Embedded Controller": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0C09",
+            "ACPI Path": "\\_SB.PCI0.SBRG.EC0_"
+        },
+        "Microsoft Basic Render Driver": {
+            "Bus Type": "ROOT",
+            "Device": "BASICRENDER"
+        },
+        "PCI Express Root Port_#3": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-14B9",
+            "Subsystem ID": "14B91022",
+            "PCI Path": "PciRoot(0x0)/Pci(0x8,0x1)",
+            "ACPI Path": "\\_SB.PCI0.GP17"
+        },
+        "PCI Express Root Port_#4": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-14B9",
+            "Subsystem ID": "14B91022",
+            "PCI Path": "PciRoot(0x0)/Pci(0x8,0x3)",
+            "ACPI Path": "\\_SB.PCI0.GP19"
+        },
+        "PCI standard host CPU bridge_#9": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-1680",
+            "Subsystem ID": "00000000",
+            "PCI Path": "PciRoot(0x0)/Pci(0x18,0x7)"
+        },
+        "Microsoft UEFI-Compliant System": {
+            "Bus Type": "ACPI_HAL",
+            "Device": "UEFI"
+        },
+        "PCI Express Root Port_#5": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-14B8",
+            "Subsystem ID": "1DC31043",
+            "PCI Path": "PciRoot(0x0)/Pci(0x1,0x1)",
+            "ACPI Path": "\\_SB.PCI0.GPP0"
+        },
+        "AMD Micro PEP Device": {
+            "Bus Type": "ACPI",
+            "Device": "AMDI0007",
+            "ACPI Path": "\\_SB.PEP_"
+        },
+        "Motherboard resources_#1": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0C02",
+            "ACPI Path": "\\_SB.AWR0"
+        },
+        "System timer": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0100",
+            "ACPI Path": "\\_SB.PCI0.SBRG.TMR_"
+        },
+        "ACPI Power Button": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0C0C",
+            "ACPI Path": "\\_SB.PWRB"
+        },
+        "PCI standard host CPU bridge_#10": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-167D",
+            "Subsystem ID": "00000000",
+            "PCI Path": "PciRoot(0x0)/Pci(0x18,0x4)"
+        },
+        "AMD Crash Defender": {
+            "Bus Type": "ROOT",
+            "Device": "AMDLOG"
+        },
+        "NDIS Virtual Network Adapter Enumerator": {
+            "Bus Type": "ROOT",
+            "Device": "NDISVIRTUALBUS"
+        },
+        "AMD I2C Controller": {
+            "Bus Type": "ACPI",
+            "Device": "AMDI0010",
+            "ACPI Path": "\\_SB.I2CA"
+        },
+        "AMD I2C Controller_#1": {
+            "Bus Type": "ACPI",
+            "Device": "AMDI0010",
+            "ACPI Path": "\\_SB.I2CB"
+        },
+        "PCI standard host CPU bridge_#11": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-1679",
+            "Subsystem ID": "00000000",
+            "PCI Path": "PciRoot(0x0)/Pci(0x18,0x0)"
+        },
+        "Motherboard resources_#2": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0C02",
+            "ACPI Path": "\\_SB.PCI0.S900"
+        },
+        "PCI standard host CPU bridge_#12": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-14B5",
+            "Subsystem ID": "14B51022",
+            "PCI Path": "PciRoot(0x0)/Pci(0x0,0x0)",
+            "ACPI Path": "\\_SB.PCI0.D003"
+        },
+        "PCI standard host CPU bridge_#13": {
+            "Bus Type": "PCI",
+            "Device ID": "1022-167A",
+            "Subsystem ID": "00000000",
+            "PCI Path": "PciRoot(0x0)/Pci(0x18,0x1)"
+        },
+        "Armoury Crate Control Interface": {
+            "Bus Type": "ACPI",
+            "Device": "ASUS9001",
+            "ACPI Path": "\\_SB.ARLS"
+        },
+        "System speaker": {
+            "Bus Type": "ACPI",
+            "Device": "PNP0800",
+            "ACPI Path": "\\_SB.PCI0.SBRG.SPKR"
+        },
+        "Microsoft System Management BIOS Driver": {
+            "Bus Type": "ROOT",
+            "Device": "MSSMBIOS"
+        },
+        "Plug and Play Software Device Enumerator": {
+            "Bus Type": "ROOT",
+            "Device": "SYSTEM"
+        },
+        "Remote Desktop Device Redirector Bus": {
+            "Bus Type": "ROOT",
+            "Device": "RDPBUS"
+        },
+        "AMD PPM Provisioning File": {
+            "Bus Type": "ACPI",
+            "Device": "AMDI0052",
+            "ACPI Path": "\\_SB.PPKG"
+        }
+    }
+}

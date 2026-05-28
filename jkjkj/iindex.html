@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Academy | Admin Portal</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: { primary: '#4f46e5', secondary: '#ec4899' }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* Base & Glassmorphism Utilities */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f6f8fd 0%, #f1f5f9 100%);
+            background-attachment: fixed;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        .dark body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #f8fafc;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .view-section { display: none; opacity: 0; transform: translateY(10px); transition: all 0.3s ease; }
+        .view-section.active { display: block; opacity: 1; transform: translateY(0); }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.5); border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.5); }
+
+        .glass-input { background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(255, 255, 255, 0.6); color: inherit; }
+        .dark .glass-input { background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); color: #f8fafc; }
+        .dark .glass-input option { background: #1e293b; color: #f8fafc; }
+        
+        table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .dark th, .dark td { border-bottom: 1px solid rgba(255,255,255,0.05); }
+        th { font-weight: 600; color: #64748b; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .dark th { color: #94a3b8; }
+
+        #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+        .toast { padding: 12px 20px; border-radius: 8px; color: white; opacity: 0; transform: translateX(100%); animation: slideIn 0.3s forwards; }
+        .toast.success { background: #10b981; }
+        .toast.error { background: #ef4444; }
+        @keyframes slideIn { to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden antialiased transition-colors duration-300">
+
+    <aside id="sidebar" class="glass w-64 h-full flex flex-col transition-all duration-300 z-20 absolute md:relative -translate-x-full md:translate-x-0">
+        <div class="h-16 flex items-center justify-between px-6 border-b border-white/20 dark:border-white/5">
+            <div class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
+                <i class="fa-solid fa-university mr-2 text-primary"></i>GlassAdmin
+            </div>
+            <button class="md:hidden text-gray-500 hover:text-gray-800 dark:hover:text-white" onclick="toggleSidebar()">
+                <i class="fa-solid fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1" id="nav-links">
+            <a href="#" data-target="dashboard" class="nav-btn flex items-center px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-white/10 transition-colors active">
+                <i class="fa-solid fa-chart-pie w-6"></i> Dashboard
+            </a>
+            <a href="#" data-target="students" class="nav-btn flex items-center px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-white/10 transition-colors">
+                <i class="fa-solid fa-user-graduate w-6"></i> Students
+            </a>
+            <a href="#" data-target="classes" class="nav-btn flex items-center px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-white/10 transition-colors">
+                <i class="fa-solid fa-layer-group w-6"></i> Departments / Classes
+            </a>
+            <a href="#" data-target="fees" class="nav-btn flex items-center px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-white/10 transition-colors">
+                <i class="fa-solid fa-file-invoice-dollar w-6"></i> Financials / Fees
+            </a>
+            <a href="#" data-target="attendance" class="nav-btn flex items-center px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-white/10 transition-colors">
+                <i class="fa-solid fa-calendar-check w-6"></i> Attendance <span class="ml-2 text-[10px] bg-yellow-100 text-yellow-800 px-1.5 py-0.5 rounded">Stub</span>
+            </a>
+            <a href="#" data-target="settings" class="nav-btn flex items-center px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-white/10 transition-colors mt-8">
+                <i class="fa-solid fa-cog w-6"></i> Settings
+            </a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full relative">
+        <header class="glass h-16 flex items-center justify-between px-4 sm:px-6 z-10">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-gray-500 hover:text-gray-800 dark:hover:text-white" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <div class="bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider hidden sm:block">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> Admin Privilege
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3 sm:gap-5">
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-white/20 dark:hover:bg-gray-700/50 transition-colors text-gray-600 dark:text-gray-300" id="theme-toggle">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <div class="h-8 w-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold shadow-md cursor-pointer">
+                    A
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8" id="views-container">
+            
+            <section id="dashboard" class="view-section active">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Admin Dashboard</h1>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">High-level institutional overview</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6" id="kpi-container">
+                    </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <div class="glass p-5 rounded-xl">
+                        <h3 class="font-semibold mb-4 text-gray-700 dark:text-gray-300">Admission Trends</h3>
+                        <canvas id="chart-growth" height="250"></canvas>
+                    </div>
+                    <div class="glass p-5 rounded-xl">
+                        <h3 class="font-semibold mb-4 text-gray-700 dark:text-gray-300">Financial Overview</h3>
+                        <canvas id="chart-fees" height="250"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="students" class="view-section">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-4">
+                    <div>
+                        <h1 class="text-2xl font-bold">Students Directory</h1>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Manage student records and profiles</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="filter-class" class="glass-input px-4 py-2 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" onchange="renderStudentsTable()">
+                            </select>
+                        <button onclick="openModal('student-modal')" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/30">
+                            <i class="fa-solid fa-plus mr-1"></i> Add Student
+                        </button>
+                    </div>
+                </div>
+                <div class="glass rounded-xl overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-white/5 dark:bg-black/10">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Department/Class</th>
+                                    <th>Roll</th>
+                                    <th>Status</th>
+                                    <th class="text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-table-body">
+                                </tbody>
+                        </table>
+                    </div>
+                    <div id="students-empty" class="hidden p-8 text-center text-gray-500">
+                        <i class="fa-solid fa-folder-open text-4xl mb-3 opacity-50"></i>
+                        <p>No students found. Add one to get started.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="classes" class="view-section">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-4">
+                    <div>
+                        <h1 class="text-2xl font-bold">Departments & Classes</h1>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Manage institutional structures</p>
+                    </div>
+                    <button onclick="openModal('class-modal')" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/30">
+                        <i class="fa-solid fa-plus mr-1"></i> Add Class
+                    </button>
+                </div>
+                <div class="glass rounded-xl overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-white/5 dark:bg-black/10">
+                                <tr>
+                                    <th>Class Code</th>
+                                    <th>Class Name</th>
+                                    <th>Instructor / HOD</th>
+                                    <th>Enrolled</th>
+                                    <th class="text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="classes-table-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="fees" class="view-section">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-4">
+                    <div>
+                        <h1 class="text-2xl font-bold">Financial Records</h1>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Manage fee collection and payments</p>
+                    </div>
+                    <button onclick="openFeeModal()" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/30">
+                        <i class="fa-solid fa-plus mr-1"></i> Record Payment
+                    </button>
+                </div>
+                <div class="glass rounded-xl overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-white/5 dark:bg-black/10">
+                                <tr>
+                                    <th>Receipt ID</th>
+                                    <th>Date</th>
+                                    <th>Student</th>
+                                    <th>Amount</th>
+                                    <th>Note</th>
+                                    <th class="text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fees-table-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="attendance" class="view-section">
+                <div class="flex justify-between items-end mb-6">
+                    <div><h1 class="text-2xl font-bold">Attendance System</h1></div>
+                </div>
+                <div class="glass p-8 text-center rounded-xl text-gray-500">
+                    <i class="fa-solid fa-calendar-check text-4xl mb-3 opacity-50"></i>
+                    <p>Attendance tracking module is currently in development.</p>
+                </div>
+            </section>
+
+            <section id="settings" class="view-section">
+                <h1 class="text-2xl font-bold mb-6">System Settings</h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass p-6 rounded-xl">
+                        <h3 class="font-bold mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">Institution Details</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 mb-1">Institution Name</label>
+                                <input type="text" id="set-school-name" class="glass-input w-full px-3 py-2 rounded-lg text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 mb-1">Currency Symbol</label>
+                                <input type="text" id="set-currency" class="glass-input w-full px-3 py-2 rounded-lg text-sm">
+                            </div>
+                            <button onclick="saveSettings()" class="bg-primary text-white px-4 py-2 rounded-lg text-sm w-full">Save Details</button>
+                        </div>
+                    </div>
+                    <div class="glass p-6 rounded-xl">
+                        <h3 class="font-bold mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">Data Management</h3>
+                        <div class="space-y-4">
+                            <button onclick="loadDemoData()" class="w-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 px-4 py-3 rounded-lg text-sm font-medium border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-200 dark:hover:bg-indigo-800/50 transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-database"></i> Load Demo / Seed Data
+                            </button>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="exportData()" class="glass-input px-4 py-2 rounded-lg text-sm font-medium hover:bg-white/20">Export JSON</button>
+                                <button onclick="document.getElementById('import-file').click()" class="glass-input px-4 py-2 rounded-lg text-sm font-medium hover:bg-white/20">Import JSON</button>
+                                <input type="file" id="import-file" class="hidden" accept=".json" onchange="importData(event)">
+                            </div>
+                            <button onclick="confirmReset()" class="w-full bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 px-4 py-2 rounded-lg text-sm font-medium border border-red-200 dark:border-red-800/50 hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors mt-4">
+                                <i class="fa-solid fa-trash-alt mr-2"></i> Wipe All Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="modal-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+        
+        <div id="student-modal" class="modal-content glass bg-white/90 dark:bg-gray-800/90 w-full max-w-lg rounded-2xl shadow-2xl hidden transform scale-95 transition-all duration-300 overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center bg-gray-50/50 dark:bg-gray-900/50">
+                <h2 class="text-lg font-bold" id="student-modal-title">Add Student</h2>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 transition-colors"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="p-6">
+                <form id="student-form" class="space-y-4">
+                    <input type="hidden" id="stu-id">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="col-span-1 sm:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Full Name *</label>
+                            <input type="text" id="stu-name" required class="glass-input w-full px-3 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Department/Class *</label>
+                            <select id="stu-class" required class="glass-input w-full px-3 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary">
+                                </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Roll/Reg Number *</label>
+                            <input type="number" id="stu-roll" required class="glass-input w-full px-3 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Phone</label>
+                            <input type="text" id="stu-phone" class="glass-input w-full px-3 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Status</label>
+                            <select id="stu-status" class="glass-input w-full px-3 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Graduated">Graduated</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="pt-4 flex justify-end gap-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Cancel</button>
+                        <button type="submit" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/30">Save Student</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="class-modal" class="modal-content glass bg-white/90 dark:bg-gray-800/90 w-full max-w-sm rounded-2xl shadow-2xl hidden transform scale-95 transition-all duration-300 overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center bg-gray-50/50 dark:bg-gray-900/50">
+                <h2 class="text-lg font-bold" id="class-modal-title">Add Class/Dept</h2>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 transition-colors"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="p-6">
+                <form id="class-form" class="space-y-4">
+                    <input type="hidden" id="cls-id">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">Class Name *</label>
+                        <input type="text" id="cls-name" required placeholder="e.g. Computer Science (CS101)" class="glass-input w-full px-3 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">Instructor / HOD</label>
+                        <input type="text" id="cls-instructor" placeholder="Dr. Smith" class="glass-input w-full px-3 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div class="pt-4 flex justify-end gap-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Cancel</button>
+                        <button type="submit" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/30">Save Class</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="fee-modal" class="modal-content glass bg-white/90 dark:bg-gray-800/90 w-full max-w-sm rounded-2xl shadow-2xl hidden transform scale-95 transition-all duration-300 overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center bg-gray-50/50 dark:bg-gray-900/50">
+                <h2 class="text-lg font-bold" id="fee-modal-title">Record Payment</h2>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 transition-colors"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="p-6">
+                <form id="fee-form" class="space-y-4">
+                    <input type="hidden" id="fee-id">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">Student *</label>
+                        <select id="fee-student" required class="glass-input w-full px-3 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary">
+                            </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">Amount *</label>
+                        <input type="number" id="fee-amount" required min="1" class="glass-input w-full px-3 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">Date *</label>
+                        <input type="date" id="fee-date" required class="glass-input w-full px-3 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">Note / Term</label>
+                        <input type="text" id="fee-note" placeholder="e.g. Fall Semester Tuition" class="glass-input w-full px-3 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div class="pt-4 flex justify-end gap-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Cancel</button>
+                        <button type="submit" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/30">Save Payment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="confirm-modal" class="modal-content glass bg-white/90 dark:bg-gray-800/90 w-full max-w-sm rounded-2xl shadow-2xl hidden transform scale-95 transition-all duration-300 p-6 text-center">
+            <div class="w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/30 text-red-500 flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-exclamation-triangle"></i>
+            </div>
+            <h2 class="text-lg font-bold mb-2" id="confirm-title">Are you sure?</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-6" id="confirm-msg">This action cannot be undone.</p>
+            <div class="flex justify-center gap-3">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors w-full">Cancel</button>
+                <button id="confirm-btn" class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-600 transition-colors shadow-lg shadow-red-500/30 w-full">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+        // --- State Management ---
+        const DB_KEY = 'glass_academy_admin_db';
+        const DEFAULT_DATA = {
+            settings: { name: 'Glass University', currency: '$', theme: 'light' },
+            classes: [ { id: 'c1', name: 'Computer Science', instructor: 'Dr. Alan Turing' } ],
+            students: [],
+            fees: [], // { id, date, studentId, amount, note }
+            activity: []
+        };
+
+        let db = JSON.parse(localStorage.getItem(DB_KEY));
+        if (!db) { db = JSON.parse(JSON.stringify(DEFAULT_DATA)); saveData(); }
+
+        function saveData() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+
+        // --- Core Utilities ---
+        const generateId = () => Math.random().toString(36).substr(2, 9);
+        const formatMoney = (amount) => `${db.settings.currency}${parseFloat(amount).toFixed(2)}`;
+        const formatDate = (dateStr) => new Date(dateStr).toLocaleDateString();
+        
+        function logActivity(text) {
+            db.activity.unshift({ text, time: new Date().toISOString() });
+            if(db.activity.length > 10) db.activity.pop();
+            saveData();
+        }
+
+        // --- UI & UX Helpers ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type} glass font-medium text-sm flex items-center gap-2`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i> ${message}`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.animation = 'fadeOut 0.3s forwards'; setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+
+        function toggleTheme(forceDark) {
+            const html = document.documentElement;
+            const isDark = forceDark !== undefined ? forceDark : !html.classList.contains('dark');
+            if (isDark) { html.classList.add('dark'); db.settings.theme = 'dark'; } 
+            else { html.classList.remove('dark'); db.settings.theme = 'light'; }
+            saveData();
+            document.getElementById('theme-toggle').innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+            if(window.chartsLoaded) renderCharts();
+        }
+
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); }
+
+        // --- Routing ---
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.nav-btn').forEach(b => {
+                    b.classList.remove('bg-white/50', 'dark:bg-white/10', 'active');
+                    b.classList.add('hover:bg-white/50', 'dark:hover:bg-white/10');
+                });
+                btn.classList.add('bg-white/50', 'dark:bg-white/10', 'active');
+                btn.classList.remove('hover:bg-white/50', 'dark:hover:bg-white/10');
+                
+                const target = btn.getAttribute('data-target');
+                document.querySelectorAll('.view-section').forEach(view => view.classList.remove('active'));
+                document.getElementById(target).classList.add('active');
+                
+                if(window.innerWidth < 768) toggleSidebar();
+                
+                // Triggers
+                if(target === 'dashboard') renderDashboard();
+                if(target === 'students') renderStudentsTable();
+                if(target === 'classes') renderClassesTable();
+                if(target === 'fees') renderFeesTable();
+                if(target === 'settings') loadSettingsView();
+            });
+        });
+
+        // --- Modals ---
+        const overlay = document.getElementById('modal-overlay');
+        let activeModal = null;
+
+        function openModal(id) {
+            overlay.classList.remove('hidden');
+            setTimeout(() => overlay.classList.add('opacity-100'), 10);
+            activeModal = document.getElementById(id);
+            activeModal.classList.remove('hidden');
+            setTimeout(() => activeModal.classList.remove('scale-95'), 10);
+        }
+
+        function closeModal() {
+            if(!activeModal) return;
+            overlay.classList.remove('opacity-100');
+            activeModal.classList.add('scale-95');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                activeModal.classList.add('hidden');
+                activeModal = null;
+            }, 300);
+        }
+
+        let confirmCallback = null;
+        function showConfirm(title, msg, onConfirm) {
+            document.getElementById('confirm-title').innerText = title;
+            document.getElementById('confirm-msg').innerText = msg;
+            confirmCallback = onConfirm;
+            openModal('confirm-modal');
+        }
+        document.getElementById('confirm-btn').addEventListener('click', () => {
+            if(confirmCallback) confirmCallback();
+            closeModal();
+        });
+
+        // --- Chart Instances ---
+        let chartInstances = {};
+        const isDarkTheme = () => document.documentElement.classList.contains('dark');
+        function getChartColors() {
+            return {
+                text: isDarkTheme() ? '#e2e8f0' : '#475569',
+                grid: isDarkTheme() ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
+                primary: '#4f46e5', secondary: '#ec4899'
+            };
+        }
+
+        // --- Render: Dashboard ---
+        function renderDashboard() {
+            const totalStudents = db.students.length;
+            const activeStudents = db.students.filter(s => s.status === 'Active').length;
+            const totalCollected = db.fees.reduce((sum, f) => sum + parseFloat(f.amount), 0);
+            const totalClasses = db.classes.length;
+            
+            document.getElementById('kpi-container').innerHTML = `
+                <div class="glass p-5 rounded-xl flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xl"><i class="fa-solid fa-users"></i></div>
+                    <div><p class="text-sm text-gray-500">Total Students</p><h3 class="text-2xl font-bold">${totalStudents}</h3></div>
+                </div>
+                <div class="glass p-5 rounded-xl flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xl"><i class="fa-solid fa-user-check"></i></div>
+                    <div><p class="text-sm text-gray-500">Active Students</p><h3 class="text-2xl font-bold">${activeStudents}</h3></div>
+                </div>
+                <div class="glass p-5 rounded-xl flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-xl"><i class="fa-solid fa-wallet"></i></div>
+                    <div><p class="text-sm text-gray-500">Total Revenue</p><h3 class="text-2xl font-bold">${formatMoney(totalCollected)}</h3></div>
+                </div>
+                <div class="glass p-5 rounded-xl flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-xl"><i class="fa-solid fa-layer-group"></i></div>
+                    <div><p class="text-sm text-gray-500">Departments</p><h3 class="text-2xl font-bold">${totalClasses}</h3></div>
+                </div>
+            `;
+            renderCharts();
+            window.chartsLoaded = true;
+        }
+
+        function renderCharts() {
+            const colors = getChartColors();
+            Chart.defaults.color = colors.text; Chart.defaults.scale.grid.color = colors.grid;
+
+            if(chartInstances['growth']) chartInstances['growth'].destroy();
+            const ctxGrowth = document.getElementById('chart-growth').getContext('2d');
+            chartInstances['growth'] = new Chart(ctxGrowth, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{ label: 'Admissions', data: [12, 19, 3, 5, 2, db.students.length], borderColor: colors.primary, backgroundColor: 'rgba(79, 70, 229, 0.1)', tension: 0.4, fill: true }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            if(chartInstances['fees']) chartInstances['fees'].destroy();
+            const ctxFees = document.getElementById('chart-fees').getContext('2d');
+            chartInstances['fees'] = new Chart(ctxFees, {
+                type: 'bar',
+                data: {
+                    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                    datasets: [{ label: 'Revenue', data: [5000, 7000, 2000, db.fees.reduce((s,f)=>s+Number(f.amount),0)], backgroundColor: colors.secondary, borderRadius: 4 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        // --- Render: Students ---
+        function populateClassDropdowns() {
+            const options = `<option value="">All Departments</option>` + db.classes.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            document.getElementById('filter-class').innerHTML = options;
+            document.getElementById('stu-class').innerHTML = db.classes.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+        }
+
+        function renderStudentsTable() {
+            populateClassDropdowns();
+            const filterClass = document.getElementById('filter-class').value;
+            let filtered = db.students.filter(s => filterClass === '' || s.classId === filterClass);
+
+            const tbody = document.getElementById('students-table-body');
+            const emptyState = document.getElementById('students-empty');
+
+            if(filtered.length === 0) { tbody.innerHTML = ''; emptyState.classList.remove('hidden'); return; }
+            emptyState.classList.add('hidden');
+
+            tbody.innerHTML = filtered.map(s => {
+                const className = db.classes.find(c => c.id === s.classId)?.name || 'Unknown';
+                const statusColor = s.status === 'Active' ? 'text-green-500 bg-green-500/10' : s.status === 'Graduated' ? 'text-blue-500 bg-blue-500/10' : 'text-red-500 bg-red-500/10';
+                return `
+                <tr class="hover:bg-white/5 dark:hover:bg-black/10 transition-colors">
+                    <td class="font-mono text-xs text-gray-500">#${s.id}</td>
+                    <td class="font-medium">${s.name}</td>
+                    <td>${className}</td>
+                    <td>${s.roll}</td>
+                    <td><span class="px-2 py-1 rounded-full text-xs font-semibold ${statusColor}">${s.status}</span></td>
+                    <td class="text-right">
+                        <button onclick="editStudent('${s.id}')" class="text-blue-500 hover:text-blue-700 p-2"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteStudent('${s.id}')" class="text-red-500 hover:text-red-700 p-2"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        }
+
+        // --- Student CRUD ---
+        document.getElementById('student-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('stu-id').value || generateId();
+            const student = {
+                id, name: document.getElementById('stu-name').value, classId: document.getElementById('stu-class').value,
+                roll: document.getElementById('stu-roll').value, phone: document.getElementById('stu-phone').value,
+                status: document.getElementById('stu-status').value
+            };
+            const index = db.students.findIndex(s => s.id === id);
+            if(index >= 0) db.students[index] = student; else db.students.push(student);
+            saveData(); renderStudentsTable(); closeModal(); e.target.reset(); showToast('Student saved!');
+        });
+        window.editStudent = (id) => {
+            const s = db.students.find(x => x.id === id); if(!s) return;
+            document.getElementById('student-modal-title').innerText = 'Edit Student';
+            document.getElementById('stu-id').value = s.id; document.getElementById('stu-name').value = s.name;
+            document.getElementById('stu-class').value = s.classId; document.getElementById('stu-roll').value = s.roll;
+            document.getElementById('stu-phone').value = s.phone || ''; document.getElementById('stu-status').value = s.status;
+            openModal('student-modal');
+        };
+        window.deleteStudent = (id) => showConfirm("Delete Student", "Remove this student?", () => { db.students = db.students.filter(s => s.id !== id); saveData(); renderStudentsTable(); showToast('Deleted!', 'error'); });
+
+        // --- Classes CRUD ---
+        function renderClassesTable() {
+            const tbody = document.getElementById('classes-table-body');
+            tbody.innerHTML = db.classes.map(c => {
+                const enrolled = db.students.filter(s => s.classId === c.id).length;
+                return `
+                <tr class="hover:bg-white/5 dark:hover:bg-black/10 transition-colors">
+                    <td class="font-mono text-xs text-gray-500">#${c.id}</td>
+                    <td class="font-medium font-bold">${c.name}</td>
+                    <td>${c.instructor || 'N/A'}</td>
+                    <td><span class="bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200 px-2 py-1 rounded-full text-xs font-semibold">${enrolled} Students</span></td>
+                    <td class="text-right">
+                        <button onclick="editClass('${c.id}')" class="text-blue-500 hover:text-blue-700 p-2"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteClass('${c.id}')" class="text-red-500 hover:text-red-700 p-2"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+            if(db.classes.length === 0) tbody.innerHTML = `<tr><td colspan="5" class="text-center p-4 text-gray-500">No classes found.</td></tr>`;
+        }
+
+        document.getElementById('class-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('cls-id').value || generateId();
+            const cls = { id, name: document.getElementById('cls-name').value, instructor: document.getElementById('cls-instructor').value };
+            const index = db.classes.findIndex(c => c.id === id);
+            if(index >= 0) db.classes[index] = cls; else db.classes.push(cls);
+            saveData(); renderClassesTable(); closeModal(); e.target.reset(); showToast('Class saved!');
+        });
+
+        window.editClass = (id) => {
+            const c = db.classes.find(x => x.id === id); if(!c) return;
+            document.getElementById('class-modal-title').innerText = 'Edit Class';
+            document.getElementById('cls-id').value = c.id; document.getElementById('cls-name').value = c.name;
+            document.getElementById('cls-instructor').value = c.instructor || '';
+            openModal('class-modal');
+        };
+
+        window.deleteClass = (id) => {
+            const enrolled = db.students.filter(s => s.classId === id).length;
+            if(enrolled > 0) return showToast('Cannot delete department with enrolled students!', 'error');
+            showConfirm("Delete Class", "Remove this class/department?", () => { db.classes = db.classes.filter(c => c.id !== id); saveData(); renderClassesTable(); showToast('Deleted!', 'error'); });
+        };
+
+        // --- Fees CRUD ---
+        window.openFeeModal = () => {
+            document.getElementById('fee-student').innerHTML = db.students.map(s => `<option value="${s.id}">${s.name} (${s.roll})</option>`).join('');
+            document.getElementById('fee-date').valueAsDate = new Date();
+            openModal('fee-modal');
+        }
+
+        function renderFeesTable() {
+            const tbody = document.getElementById('fees-table-body');
+            tbody.innerHTML = db.fees.map(f => {
+                const student = db.students.find(s => s.id === f.studentId)?.name || 'Unknown Student';
+                return `
+                <tr class="hover:bg-white/5 dark:hover:bg-black/10 transition-colors">
+                    <td class="font-mono text-xs text-gray-500">#${f.id}</td>
+                    <td>${formatDate(f.date)}</td>
+                    <td class="font-medium">${student}</td>
+                    <td class="text-green-600 dark:text-green-400 font-bold">${formatMoney(f.amount)}</td>
+                    <td class="text-gray-500 text-sm">${f.note || '-'}</td>
+                    <td class="text-right">
+                        <button onclick="deleteFee('${f.id}')" class="text-red-500 hover:text-red-700 p-2"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+            if(db.fees.length === 0) tbody.innerHTML = `<tr><td colspan="6" class="text-center p-4 text-gray-500">No payment records found.</td></tr>`;
+        }
+
+        document.getElementById('fee-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('fee-id').value || generateId();
+            const fee = { id, studentId: document.getElementById('fee-student').value, amount: document.getElementById('fee-amount').value, date: document.getElementById('fee-date').value, note: document.getElementById('fee-note').value };
+            db.fees.push(fee);
+            saveData(); renderFeesTable(); closeModal(); e.target.reset(); showToast('Payment recorded!');
+        });
+
+        window.deleteFee = (id) => showConfirm("Delete Payment", "Remove this financial record?", () => { db.fees = db.fees.filter(f => f.id !== id); saveData(); renderFeesTable(); showToast('Deleted!', 'error'); });
+
+        // --- Settings & Data Logic ---
+        function loadSettingsView() {
+            document.getElementById('set-school-name').value = db.settings.name;
+            document.getElementById('set-currency').value = db.settings.currency;
+        }
+
+        function saveSettings() {
+            db.settings.name = document.getElementById('set-school-name').value;
+            db.settings.currency = document.getElementById('set-currency').value;
+            saveData(); showToast('Settings saved successfully!');
+        }
+
+        function loadDemoData() {
+            showConfirm("Load Demo Data", "This will add sample university data. Continue?", () => {
+                db.classes = [
+                    { id: 'c1', name: 'Computer Science', instructor: 'Dr. Alan Turing' },
+                    { id: 'c2', name: 'Business Administration', instructor: 'Prof. Philip Kotler' }
+                ];
+                db.students = [
+                    { id: 's1', name: 'Alice Johnson', classId: 'c1', roll: 101, status: 'Active' },
+                    { id: 's2', name: 'Bob Smith', classId: 'c1', roll: 102, status: 'Active' },
+                    { id: 's3', name: 'Charlie Davis', classId: 'c2', roll: 201, status: 'Graduated' }
+                ];
+                db.fees = [
+                    { id: 'f1', date: new Date().toISOString(), studentId: 's1', amount: 1500, note: 'Fall Semester' },
+                    { id: 'f2', date: new Date().toISOString(), studentId: 's2', amount: 1500, note: 'Fall Semester' }
+                ];
+                saveData(); showToast('Demo data loaded!');
+                if(document.getElementById('dashboard').classList.contains('active')) renderDashboard();
+            });
+        }
+
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(db));
+            const dl = document.createElement('a'); dl.setAttribute("href", dataStr); dl.setAttribute("download", "admin_backup.json"); dl.click(); showToast('Exported!');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0]; if(!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if(imported.settings && imported.students) { db = imported; saveData(); showToast('Imported!'); setTimeout(() => window.location.reload(), 1000); } 
+                    else throw new Error("Format");
+                } catch (err) { showToast('Invalid format.', 'error'); }
+            };
+            reader.readAsText(file);
+        }
+
+        function confirmReset() { showConfirm("WIPE ALL", "Are you sure?", () => { localStorage.removeItem(DB_KEY); setTimeout(() => window.location.reload(), 1000); }); }
+
+        // --- Initialization ---
+        function initApp() {
+            toggleTheme(db.settings.theme === 'dark');
+            populateClassDropdowns();
+            renderDashboard();
+            document.querySelectorAll('.modal-content').forEach(m => {
+                m.addEventListener('transitionend', (e) => {
+                    if(e.target.classList.contains('hidden')) {
+                        const form = e.target.querySelector('form');
+                        if(form) { form.reset(); const hiddenId = form.querySelector('input[type="hidden"]'); if(hiddenId) hiddenId.value = ''; }
+                    }
+                });
+            });
+        }
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
